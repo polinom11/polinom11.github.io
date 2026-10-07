@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://gagarin35.ru/sitemap.xml
+Clean-param: etext
