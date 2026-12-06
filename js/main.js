@@ -1,5 +1,6 @@
 (function() {
     let lastFocusedElement = null;
+    let searchIndex = null;
 
     document.addEventListener('DOMContentLoaded', () => {
         const yearEl = document.getElementById('year');
@@ -7,6 +8,7 @@
 
         syncThemeUI();
         checkWorkingHours();
+        initBlogSearch();
         filterPostsByHash();
     });
 
@@ -55,10 +57,55 @@
         }
     }
 
-    // Фильтрация статей блога по тегу из URL (#tag)
-    window.filterPostsByHash = function() {
+    // Инициализация полнотекстового поиска по статьям и тегам
+    function initBlogSearch() {
+        const searchInput = document.getElementById('blogSearchInput');
+        if (!searchInput) return;
+
+        // Подгружаем индекс всех статей из search.json
+        fetch('/search.json')
+            .then(res => res.ok ? res.json() : [])
+            .then(data => {
+                searchIndex = data;
+                if (searchInput.value.trim()) {
+                    applyBlogFilters();
+                }
+            })
+            .catch(() => {
+                searchIndex = [];
+            });
+
+        searchInput.addEventListener('input', () => {
+            // При вводе текста сбрасываем хэш тега, чтобы поиск шел по всем статьям
+            if (window.location.hash) {
+                history.replaceState("", document.title, window.location.pathname + window.location.search);
+            }
+            applyBlogFilters();
+        });
+    }
+
+    window.clearBlogSearch = function() {
+        const searchInput = document.getElementById('blogSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+        }
+        applyBlogFilters();
+    };
+
+    // Общая функция фильтрации (и по #тегу, и по текстовому поиску)
+    window.applyBlogFilters = function() {
         const postsList = document.getElementById('postsList');
         if (!postsList) return;
+
+        const searchInput = document.getElementById('blogSearchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const rawQuery = searchInput ? searchInput.value.trim() : '';
+        const query = rawQuery.toLowerCase();
+
+        if (clearBtn) {
+            clearBtn.style.display = rawQuery.length > 0 ? 'inline-block' : 'none';
+        }
 
         const rawHash = window.location.hash.slice(1);
         let decodedTag = '';
@@ -67,7 +114,7 @@
         } catch (e) {
             decodedTag = rawHash.trim();
         }
-        const tag = decodedTag.toLowerCase();
+        const activeTag = decodedTag.toLowerCase();
 
         const defaultCmd = document.getElementById('defaultLsCommand');
         const filterBar = document.getElementById('tagFilterBar');
@@ -75,9 +122,20 @@
         const noPostsEl = document.getElementById('noTagPosts');
         const rows = postsList.querySelectorAll('.cli-clean-row');
 
-        if (!tag) {
+        // Управление верхней строкой статуса ($ ls vs $ grep --tag)
+        if (activeTag) {
+            if (defaultCmd) defaultCmd.style.display = 'none';
+            if (filterBar && tagNameEl) {
+                tagNameEl.textContent = decodedTag;
+                filterBar.style.display = 'flex';
+            }
+        } else {
             if (defaultCmd) defaultCmd.style.display = 'block';
             if (filterBar) filterBar.style.display = 'none';
+        }
+
+        // Если нет ни поиска, ни тега — показываем все статьи
+        if (!activeTag && !query) {
             if (noPostsEl) noPostsEl.style.display = 'none';
             rows.forEach(row => {
                 row.style.display = '';
@@ -86,18 +144,45 @@
             return;
         }
 
-        if (defaultCmd) defaultCmd.style.display = 'none';
-        if (filterBar && tagNameEl) {
-            tagNameEl.textContent = decodedTag;
-            filterBar.style.display = 'flex';
+        // Готовим список подходящих URL из полного индекса search.json
+        let matchedUrls = null;
+        if (query && Array.isArray(searchIndex) && searchIndex.length > 0) {
+            const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
+            matchedUrls = new Set();
+            searchIndex.forEach(item => {
+                const titleMatch = (item.title || '').toLowerCase().includes(cleanQuery);
+                const contentMatch = (item.content || '').toLowerCase().includes(cleanQuery);
+                const tagsMatch = Array.isArray(item.tags) && item.tags.some(t => t.toLowerCase().includes(cleanQuery));
+                if (titleMatch || contentMatch || tagsMatch) {
+                    matchedUrls.add(item.url);
+                }
+            });
         }
 
         let visibleCount = 0;
         let lastVisibleRow = null;
+
         rows.forEach(row => {
             row.style.borderBottom = '';
+            const rowUrl = row.getAttribute('data-url') || '';
             const rowTags = row.getAttribute('data-tags') || '';
-            if (rowTags.includes('|' + tag + '|')) {
+            const rowText = row.textContent.toLowerCase();
+
+            let isMatch = true;
+
+            if (activeTag) {
+                isMatch = rowTags.includes('|' + activeTag + '|');
+            } else if (query) {
+                if (matchedUrls !== null) {
+                    isMatch = matchedUrls.has(rowUrl);
+                } else {
+                    // Резервный поиск по видимой карточке, пока грузится JSON
+                    const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
+                    isMatch = rowText.includes(cleanQuery) || rowTags.includes(cleanQuery);
+                }
+            }
+
+            if (isMatch) {
                 row.style.display = '';
                 visibleCount++;
                 lastVisibleRow = row;
@@ -115,10 +200,18 @@
         }
     };
 
+    window.filterPostsByHash = function() {
+        const searchInput = document.getElementById('blogSearchInput');
+        if (window.location.hash && searchInput) {
+            searchInput.value = '';
+        }
+        applyBlogFilters();
+    };
+
     window.clearTagFilter = function(e) {
         if (e) e.preventDefault();
         history.pushState("", document.title, window.location.pathname + window.location.search);
-        filterPostsByHash();
+        applyBlogFilters();
     };
 
     window.addEventListener('hashchange', filterPostsByHash);
