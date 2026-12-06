@@ -740,14 +740,44 @@ footer {
     }
 }
 
-/* Компактная строка поиска в блоге */
+/* Верхняя строка блога и скрытый поиск */
+.blog-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.blog-top-bar .term-command {
+    margin-bottom: 0;
+}
+
+.search-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+.search-toggle-btn:hover {
+    color: var(--accent);
+}
+
 .blog-search-box {
     display: flex;
     align-items: center;
     background: transparent;
     border-bottom: 1px dashed var(--dot-color);
     padding: 4px 0 6px 0;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     font-size: 0.9rem;
     transition: border-color 0.15s ease;
 }
@@ -778,4 +808,3 @@ footer {
     cursor: pointer;
     margin-left: 8px;
 }
-
