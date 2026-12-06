@@ -3,106 +3,95 @@ layout: null
 permalink: /blog.html
 ---
 <!DOCTYPE html>
-<html lang="ru" data-theme="light-red">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Блог и полезные статьи сервисного центра 'Гагаринский' в Вологде. Советы по эксплуатации и ремонту техники.">
-    <link rel="canonical" href="https://gagarin35.ru/blog.html">
     <title>Блог — Сервисный центр "Гагаринский"</title>
-    <link rel="icon" type="image/svg+xml" href="https://gagarin35.ru/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gagarin35.ru/blog.html">
-    <meta property="og:title" content="Блог | Сервисный центр 'Гагаринский'">
-    <meta property="og:description" content="Статьи, кейсы и полезная информация о ремонте техники от мастеров сервисного центра 'Гагаринский'.">
-    <meta property="og:image" content="https://gagarin35.ru/images/og-preview.jpg">
-	
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111581561', 'ym');
-
-        ym(111581561, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/111581561" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
-   
-    <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
     <script>
-    (function() {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'light-red' || (!savedTheme && true)) {
+        if (localStorage.getItem('theme') === 'light-red') {
             document.documentElement.setAttribute('data-theme', 'light-red');
-        } else {
-            document.documentElement.removeAttribute('data-theme');
         }
-    })();
     </script>
-    <script src="js/main.js?v=1.0.2" defer></script>
 </head>
 <body>
+    <!-- Yandex.Metrika counter -->
+    <img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" />
 
     <header>
         <div class="sys-info">[ Просто качественный ремонт ]</div>
-        <div class="brand-title"><a href="/">Сервисный центр "Гагаринский"</a></div>
+        <div class="brand-title"><a href="{{ '/' | relative_url }}">Сервисный центр "Гагаринский"</a></div>
     </header>
 
     <div class="nav-container">
         <nav class="far-nav">
-            <a href="/">Главная</a>
-            <a href="services.html">Услуги</a>
-            <a href="prices.html">Стоимость</a>
-            <a href="blog.html" class="active">Блог</a>
+            <a href="{{ '/' | relative_url }}">Главная</a>
+            <a href="{{ '/services.html' | relative_url }}">Услуги</a>
+            <a href="{{ '/prices.html' | relative_url }}">Стоимость</a>
+            <a href="{{ '/blog.html' | relative_url }}" class="active">Блог</a>
         </nav>
-        <button class="theme-toggle-raw" onclick="toggleTheme()" id="themeToggle" title="Переключить тему">☾</button>
+        <button id="themeToggle" class="theme-toggle-raw" onclick="toggleTheme()" aria-label="Переключить тему">☾</button>
     </div>
 
     <main class="blog-section">
-        <p class="term-command">
+        <div class="term-command" id="defaultLsCommand">
             <span class="prompt">$</span>ls -lh /blog/posts/
-        </p>
+        </div>
 
-        {% if site.posts.size > 0 %}
-            <div class="cli-clean-list">
+        <!-- Панель активного фильтра по тегу -->
+        <div id="tagFilterBar" class="term-command" style="display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span>
+                <span class="prompt">$</span>grep --tag="<strong id="activeTagName" style="color: var(--accent);"></strong>" /blog/posts/
+            </span>
+            <a href="#" onclick="clearTagFilter(event)" class="back-link">[X] СБРОСИТЬ</a>
+        </div>
+
+        <div class="cli-clean-list" id="postsList">
+            {% if site.posts.size > 0 %}
                 {% for post in site.posts %}
-                    <article class="cli-clean-row">
-                        <span class="cli-date">{{ post.date | date: "%d.%m.%Y" }}</span>
+                    {% capture post_tags %}{% for t in post.tags %}{{ t | downcase }}|{% endfor %}{% endcapture %}
+                    <div class="cli-clean-row" data-tags="|{{ post_tags }}">
+                        <div class="cli-date">{{ post.date | date: "%d.%m.%Y" }}</div>
                         <div class="cli-body">
                             <h2 class="cli-title">
-                                <a href="{{ post.url }}">{{ post.title }}</a>
+                                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
                             </h2>
                             {% if post.description or post.excerpt %}
                                 <div class="cli-clean-desc">
                                     {{ post.description | default: post.excerpt | strip_html | truncate: 140 }}
                                 </div>
                             {% endif %}
+                            {% if post.tags and post.tags.size > 0 %}
+                                <div class="post-meta-inline" style="margin: 4px 0 0 0; font-size: 0.8rem;">
+                                    <span class="term-tags">
+                                        {% for tag in post.tags %}
+                                            <a href="#{{ tag | url_encode }}">#{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                                        {% endfor %}
+                                    </span>
+                                </div>
+                            {% endif %}
                         </div>
-                    </article>
+                    </div>
                 {% endfor %}
-            </div>
-        {% else %}
-            <div class="text-block empty-posts">
-                <p><span class="prompt">></span>Записи не найдены. Раздел находится в стадии наполнения...</p>
-            </div>
-        {% endif %}
+            {% else %}
+                <div class="empty-posts">> Записи не найдены. Раздел находится в стадии наполнения...</div>
+            {% endif %}
+        </div>
+
+        <div id="noTagPosts" class="empty-posts" style="display: none;">
+            > Записи с указанным тегом не найдены.
+        </div>
     </main>
 
     <div class="hr-dashed"></div>
 
-    <footer id="contacts">
+    <footer>
         <div class="footer-status">
-             <span class="prompt">$</span>status: <span id="statusIndicator">&nbsp;</span> | <span id="year">2026</span> &copy; Сервисный центр "Гагаринский"
+            <span class="prompt">$</span> status: <span id="statusIndicator">ONLINE</span> | <span id="year">2026</span> © Сервисный центр "Гагаринский"
         </div>
     </footer>
 
+    <script src="{{ '/script.js' | relative_url }}"></script>
 </body>
 </html>
