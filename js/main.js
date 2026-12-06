@@ -8,6 +8,7 @@
 
         syncThemeUI();
         checkWorkingHours();
+        filterPostsByHash();
     });
 
     // Синхронизация и переключение темы
@@ -50,10 +51,68 @@
         const el = document.getElementById('statusIndicator');
         if (el) {
             const statusText = isOpen ? 'ONLINE' : 'OFFLINE';
-            el.textContent = statusText; // <-- Вставляет слово ONLINE или OFFLINE
+            el.textContent = statusText;
             el.setAttribute('data-status', statusText);
         }
     }
+
+    // Фильтрация статей блога по тегу из URL (#tag)
+    window.filterPostsByHash = function() {
+        const postsList = document.getElementById('postsList');
+        if (!postsList) return;
+
+        const rawHash = window.location.hash.slice(1);
+        let decodedTag = '';
+        try {
+            decodedTag = decodeURIComponent(rawHash).trim();
+        } catch (e) {
+            decodedTag = rawHash.trim();
+        }
+        const tag = decodedTag.toLowerCase();
+
+        const defaultCmd = document.getElementById('defaultLsCommand');
+        const filterBar = document.getElementById('tagFilterBar');
+        const tagNameEl = document.getElementById('activeTagName');
+        const noPostsEl = document.getElementById('noTagPosts');
+        const rows = postsList.querySelectorAll('.cli-clean-row');
+
+        if (!tag) {
+            if (defaultCmd) defaultCmd.style.display = 'block';
+            if (filterBar) filterBar.style.display = 'none';
+            if (noPostsEl) noPostsEl.style.display = 'none';
+            rows.forEach(row => row.style.display = '');
+            return;
+        }
+
+        if (defaultCmd) defaultCmd.style.display = 'none';
+        if (filterBar && tagNameEl) {
+            tagNameEl.textContent = decodedTag;
+            filterBar.style.display = 'flex';
+        }
+
+        let visibleCount = 0;
+        rows.forEach(row => {
+            const rowTags = row.getAttribute('data-tags') || '';
+            if (rowTags.includes('|' + tag + '|')) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        if (noPostsEl) {
+            noPostsEl.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    };
+
+    window.clearTagFilter = function(e) {
+        if (e) e.preventDefault();
+        history.pushState("", document.title, window.location.pathname + window.location.search);
+        filterPostsByHash();
+    };
+
+    window.addEventListener('hashchange', filterPostsByHash);
 
     // Управление модальным окном просмотрщика фото
     window.openModal = function(imgSrc) {
