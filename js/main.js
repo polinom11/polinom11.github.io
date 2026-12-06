@@ -62,7 +62,6 @@
         const searchInput = document.getElementById('blogSearchInput');
         if (!searchInput) return;
 
-        // Подгружаем индекс всех статей из search.json
         fetch('/search.json')
             .then(res => res.ok ? res.json() : [])
             .then(data => {
@@ -76,7 +75,6 @@
             });
 
         searchInput.addEventListener('input', () => {
-            // При вводе текста сбрасываем хэш тега, чтобы поиск шел по всем статьям
             if (window.location.hash) {
                 history.replaceState("", document.title, window.location.pathname + window.location.search);
             }
@@ -84,12 +82,25 @@
         });
     }
 
-    window.clearBlogSearch = function() {
+    window.toggleBlogSearch = function() {
+        const searchBox = document.getElementById('blogSearchBox');
         const searchInput = document.getElementById('blogSearchInput');
-        if (searchInput) {
-            searchInput.value = '';
-            searchInput.focus();
+        if (!searchBox) return;
+
+        const isHidden = searchBox.style.display === 'none' || !searchBox.style.display;
+        if (isHidden) {
+            searchBox.style.display = 'flex';
+            if (searchInput) searchInput.focus();
+        } else {
+            closeBlogSearch();
         }
+    };
+
+    window.closeBlogSearch = function() {
+        const searchBox = document.getElementById('blogSearchBox');
+        const searchInput = document.getElementById('blogSearchInput');
+        if (searchInput) searchInput.value = '';
+        if (searchBox) searchBox.style.display = 'none';
         applyBlogFilters();
     };
 
@@ -99,13 +110,8 @@
         if (!postsList) return;
 
         const searchInput = document.getElementById('blogSearchInput');
-        const clearBtn = document.getElementById('clearSearchBtn');
         const rawQuery = searchInput ? searchInput.value.trim() : '';
         const query = rawQuery.toLowerCase();
-
-        if (clearBtn) {
-            clearBtn.style.display = rawQuery.length > 0 ? 'inline-block' : 'none';
-        }
 
         const rawHash = window.location.hash.slice(1);
         let decodedTag = '';
@@ -130,11 +136,10 @@
                 filterBar.style.display = 'flex';
             }
         } else {
-            if (defaultCmd) defaultCmd.style.display = 'block';
+            if (defaultCmd) defaultCmd.style.display = 'flex';
             if (filterBar) filterBar.style.display = 'none';
         }
 
-        // Если нет ни поиска, ни тега — показываем все статьи
         if (!activeTag && !query) {
             if (noPostsEl) noPostsEl.style.display = 'none';
             rows.forEach(row => {
@@ -144,7 +149,6 @@
             return;
         }
 
-        // Готовим список подходящих URL из полного индекса search.json
         let matchedUrls = null;
         if (query && Array.isArray(searchIndex) && searchIndex.length > 0) {
             const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
@@ -176,7 +180,6 @@
                 if (matchedUrls !== null) {
                     isMatch = matchedUrls.has(rowUrl);
                 } else {
-                    // Резервный поиск по видимой карточке, пока грузится JSON
                     const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
                     isMatch = rowText.includes(cleanQuery) || rowTags.includes(cleanQuery);
                 }
@@ -201,9 +204,11 @@
     };
 
     window.filterPostsByHash = function() {
+        const searchBox = document.getElementById('blogSearchBox');
         const searchInput = document.getElementById('blogSearchInput');
-        if (window.location.hash && searchInput) {
-            searchInput.value = '';
+        if (window.location.hash) {
+            if (searchInput) searchInput.value = '';
+            if (searchBox) searchBox.style.display = 'none';
         }
         applyBlogFilters();
     };
@@ -244,8 +249,14 @@
         }
     };
 
-    // Закрытие по Escape
+    // Закрытие модального окна и строки поиска по Escape
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') {
+            closeModal();
+            const searchBox = document.getElementById('blogSearchBox');
+            if (searchBox && searchBox.style.display !== 'none') {
+                closeBlogSearch();
+            }
+        }
     });
 })();
