@@ -11,9 +11,6 @@ permalink: /blog.html
     <link rel="canonical" href="https://gagarin35.ru">
     <title>Блог — Сервисный центр "Гагаринский"</title>
     <link rel="icon" type="image/svg+xml" href="https://gagarin35.ru">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
     
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -61,25 +58,23 @@ permalink: /blog.html
     </div>
 
     <main class="blog-section">
-        <!-- Верхняя строка: команда слева, кнопка поиска с лупой справа -->
+        <!-- Верхняя строка: команда слева, жирная иконка лупы справа -->
         <div class="blog-top-bar" id="defaultLsCommand">
             <p class="term-command">
                 <span class="prompt">$</span>ls -lh /blog/posts/
             </p>
             <button type="button" class="search-toggle-btn" id="searchToggleBtn" onclick="toggleBlogSearch()" aria-label="Поиск" title="Поиск">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <line x1="21" y1="21" x2="15.8" y2="15.8"></line>
                 </svg>
-                <span>поиск</span>
             </button>
         </div>
 
-        <!-- Скрытая строка поиска -->
+        <!-- Скрытая строка поиска (активация по Enter) -->
         <div class="blog-search-box" id="blogSearchBox" style="display: none;">
             <span class="prompt">/</span>
-            <input type="text" id="blogSearchInput" placeholder="поиск..." autocomplete="off" spellcheck="false" aria-label="Поиск">
-            <button type="button" id="clearSearchBtn" class="back-link" onclick="closeBlogSearch()" title="Закрыть поиск">[X]</button>
+            <input type="text" id="blogSearchInput" placeholder="поиск (Enter)..." autocomplete="off" spellcheck="false" aria-label="Поиск">
         </div>
 
         <!-- Панель активного фильтра по тегу -->
