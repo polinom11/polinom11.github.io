@@ -65,6 +65,16 @@ permalink: /blog.html
             <span class="prompt">$</span>ls -lh /blog/posts/
         </p>
 
+        <!-- Терминальная строка поиска по статьям и тегам -->
+        <div class="blog-search-box">
+            <span class="prompt">$</span>
+            <label for="blogSearchInput" class="search-prefix">grep -i "</label>
+            <input type="text" id="blogSearchInput" placeholder="поиск по тексту и #тегам..." autocomplete="off" spellcheck="false">
+            <span class="search-prefix">" /blog/</span>
+            <button type="button" id="clearSearchBtn" class="back-link" style="display: none;" onclick="clearBlogSearch()">[X]</button>
+        </div>
+
+        <!-- Панель активного фильтра по тегу -->
         <div id="tagFilterBar" class="term-command" style="display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <span>
                 <span class="prompt">$</span>grep --tag="<strong id="activeTagName" style="color: var(--accent);"></strong>" /blog/posts/
@@ -76,7 +86,7 @@ permalink: /blog.html
             {% if site.posts.size > 0 %}
                 {% for post in site.posts %}
                     {% capture post_tags %}{% for t in post.tags %}{{ t | downcase }}|{% endfor %}{% endcapture %}
-                    <div class="cli-clean-row" data-tags="|{{ post_tags }}">
+                    <div class="cli-clean-row" data-url="{{ post.url | relative_url }}" data-tags="|{{ post_tags }}">
                         <div class="cli-date">{{ post.date | date: "%d.%m.%Y" }}</div>
                         <div class="cli-body">
                             <h2 class="cli-title">
@@ -105,7 +115,7 @@ permalink: /blog.html
         </div>
 
         <div id="noTagPosts" class="empty-posts" style="display: none;">
-            > Записи с указанным тегом не найдены.
+            > Записи по вашему запросу не найдены.
         </div>
     </main>
 
