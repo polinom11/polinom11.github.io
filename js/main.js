@@ -1,6 +1,7 @@
 (function() {
     let lastFocusedElement = null;
     let searchIndex = null;
+    let isSearchLoading = false;
 
     document.addEventListener('DOMContentLoaded', () => {
         const yearEl = document.getElementById('year');
@@ -57,39 +58,54 @@
         }
     }
 
-    // Инициализация полнотекстового поиска по статьям и тегам
-    function initBlogSearch() {
-        const searchInput = document.getElementById('blogSearchInput');
-        if (!searchInput) return;
+    // Ленивая загрузка индекса search.json (только при открытии поиска)
+    function loadSearchIndex() {
+        if (searchIndex !== null || isSearchLoading) return;
+        isSearchLoading = true;
 
         fetch('/search.json')
             .then(res => res.ok ? res.json() : [])
             .then(data => {
                 searchIndex = data;
-                if (searchInput.value.trim()) {
+                isSearchLoading = false;
+                const searchInput = document.getElementById('blogSearchInput');
+                if (searchInput && searchInput.value.trim()) {
                     applyBlogFilters();
                 }
             })
             .catch(() => {
                 searchIndex = [];
+                isSearchLoading = false;
             });
+    }
 
-        searchInput.addEventListener('input', () => {
-            if (window.location.hash) {
-                history.replaceState("", document.title, window.location.pathname + window.location.search);
+    // Инициализация поиска по нажатию Enter
+    function initBlogSearch() {
+        const searchInput = document.getElementById('blogSearchInput');
+        if (!searchInput) return;
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (window.location.hash) {
+                    history.replaceState("", document.title, window.location.pathname + window.location.search);
+                }
+                applyBlogFilters();
             }
-            applyBlogFilters();
         });
     }
 
     window.toggleBlogSearch = function() {
         const searchBox = document.getElementById('blogSearchBox');
         const searchInput = document.getElementById('blogSearchInput');
+        const toggleBtn = document.getElementById('searchToggleBtn');
         if (!searchBox) return;
 
         const isHidden = searchBox.style.display === 'none' || !searchBox.style.display;
         if (isHidden) {
+            loadSearchIndex();
             searchBox.style.display = 'flex';
+            if (toggleBtn) toggleBtn.classList.add('active');
             if (searchInput) searchInput.focus();
         } else {
             closeBlogSearch();
@@ -99,11 +115,12 @@
     window.closeBlogSearch = function() {
         const searchBox = document.getElementById('blogSearchBox');
         const searchInput = document.getElementById('blogSearchInput');
+        const toggleBtn = document.getElementById('searchToggleBtn');
         if (searchInput) searchInput.value = '';
         if (searchBox) searchBox.style.display = 'none';
+        if (toggleBtn) toggleBtn.classList.remove('active');
         applyBlogFilters();
     };
-
     // Общая функция фильтрации (и по #тегу, и по текстовому поиску)
     window.applyBlogFilters = function() {
         const postsList = document.getElementById('postsList');
@@ -128,7 +145,6 @@
         const noPostsEl = document.getElementById('noTagPosts');
         const rows = postsList.querySelectorAll('.cli-clean-row');
 
-        // Управление верхней строкой статуса ($ ls vs $ grep --tag)
         if (activeTag) {
             if (defaultCmd) defaultCmd.style.display = 'none';
             if (filterBar && tagNameEl) {
@@ -206,9 +222,11 @@
     window.filterPostsByHash = function() {
         const searchBox = document.getElementById('blogSearchBox');
         const searchInput = document.getElementById('blogSearchInput');
+        const toggleBtn = document.getElementById('searchToggleBtn');
         if (window.location.hash) {
             if (searchInput) searchInput.value = '';
             if (searchBox) searchBox.style.display = 'none';
+            if (toggleBtn) toggleBtn.classList.remove('active');
         }
         applyBlogFilters();
     };
@@ -249,7 +267,7 @@
         }
     };
 
-    // Закрытие модального окна и строки поиска по Escape
+    // Закрытие по Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeModal();
