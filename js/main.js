@@ -2,7 +2,6 @@
     let lastFocusedElement = null;
 
     document.addEventListener('DOMContentLoaded', () => {
-        // Установка года (если не используете {{ "now" | date: "%Y" }} в Jekyll)
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -80,7 +79,10 @@
             if (defaultCmd) defaultCmd.style.display = 'block';
             if (filterBar) filterBar.style.display = 'none';
             if (noPostsEl) noPostsEl.style.display = 'none';
-            rows.forEach(row => row.style.display = '');
+            rows.forEach(row => {
+                row.style.display = '';
+                row.style.borderBottom = '';
+            });
             return;
         }
 
@@ -91,15 +93,22 @@
         }
 
         let visibleCount = 0;
+        let lastVisibleRow = null;
         rows.forEach(row => {
+            row.style.borderBottom = '';
             const rowTags = row.getAttribute('data-tags') || '';
             if (rowTags.includes('|' + tag + '|')) {
                 row.style.display = '';
                 visibleCount++;
+                lastVisibleRow = row;
             } else {
                 row.style.display = 'none';
             }
         });
+
+        if (lastVisibleRow) {
+            lastVisibleRow.style.borderBottom = 'none';
+        }
 
         if (noPostsEl) {
             noPostsEl.style.display = visibleCount === 0 ? 'block' : 'none';
