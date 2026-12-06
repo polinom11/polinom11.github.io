@@ -82,8 +82,8 @@ a:focus-visible, button:focus-visible, details summary:focus-visible {
 }
 [data-theme="light-red"] .term-command { color: #b5b5b5; }
 
-/* Кнопки-иконки (тема, телефон, поиск) */
-.theme-toggle-raw, .header-phone-btn, .search-toggle-btn {
+/* Кнопки-иконки (тема, поиск) */
+.theme-toggle-raw, .search-toggle-btn {
     background: transparent;
     color: var(--text);
     font-family: inherit;
@@ -96,21 +96,12 @@ a:focus-visible, button:focus-visible, details summary:focus-visible {
     transition: color 0.15s ease;
     user-select: none;
 }
-.theme-toggle-raw:hover, .header-phone-btn:hover, .header-phone-btn.active,
-.search-toggle-btn:hover, .search-toggle-btn.active {
+.theme-toggle-raw:hover, .search-toggle-btn:hover, .search-toggle-btn.active {
     color: var(--accent);
 }
 
 /* Шапка */
 header { margin-bottom: 20px; text-align: left; }
-
-.header-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
-}
 
 .sys-info {
     color: var(--text-muted);
@@ -118,27 +109,6 @@ header { margin-bottom: 20px; text-align: left; }
     margin-bottom: 6px;
     letter-spacing: 0.02em;
 }
-.header-top-row .sys-info { margin-bottom: 0; }
-
-.header-phone-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding-right: 16px;
-}
-
-.header-phone-link {
-    display: none;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: color 0.15s ease;
-}
-.header-phone-link.visible { display: inline-block; }
-.header-phone-link:hover { color: var(--accent); }
-.header-phone-btn { font-size: 1.05rem; padding: 0; }
 
 .brand-title {
     font-weight: 700;
@@ -251,7 +221,7 @@ details.tui-collapse[open] summary::after { content: "[-] COLLAPSE"; color: var(
     margin-bottom: 16px;
 }
 .blog-top-bar .term-command { margin-bottom: 0; }
-.search-toggle-btn { padding: 2px 16px 2px 2px; }
+.search-toggle-btn { padding: 2px 15px 2px 2px; }
 
 .blog-search-box {
     display: flex;
