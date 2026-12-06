@@ -61,15 +61,25 @@ permalink: /blog.html
     </div>
 
     <main class="blog-section">
-        <p class="term-command" id="defaultLsCommand">
-            <span class="prompt">$</span>ls -lh /blog/posts/
-        </p>
+        <!-- Верхняя строка: команда слева, кнопка поиска с лупой справа -->
+        <div class="blog-top-bar" id="defaultLsCommand">
+            <p class="term-command">
+                <span class="prompt">$</span>ls -lh /blog/posts/
+            </p>
+            <button type="button" class="search-toggle-btn" id="searchToggleBtn" onclick="toggleBlogSearch()" aria-label="Поиск" title="Поиск">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>поиск</span>
+            </button>
+        </div>
 
-        <!-- Компактная строка поиска -->
-        <div class="blog-search-box">
+        <!-- Скрытая строка поиска -->
+        <div class="blog-search-box" id="blogSearchBox" style="display: none;">
             <span class="prompt">/</span>
-            <input type="text" id="blogSearchInput" placeholder="поиск по статьям и #тегам..." autocomplete="off" spellcheck="false" aria-label="Поиск по статьям и тегам">
-            <button type="button" id="clearSearchBtn" class="back-link" style="display: none;" onclick="clearBlogSearch()">[X]</button>
+            <input type="text" id="blogSearchInput" placeholder="поиск..." autocomplete="off" spellcheck="false" aria-label="Поиск">
+            <button type="button" id="clearSearchBtn" class="back-link" onclick="closeBlogSearch()" title="Закрыть поиск">[X]</button>
         </div>
 
         <!-- Панель активного фильтра по тегу -->
