@@ -756,18 +756,16 @@ footer {
 .search-toggle-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
     background: transparent;
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 0.85rem;
+    color: var(--text);
     cursor: pointer;
-    padding: 0;
+    padding: 2px;
     transition: color 0.15s ease;
-    white-space: nowrap;
 }
 
-.search-toggle-btn:hover {
+.search-toggle-btn:hover,
+.search-toggle-btn.active {
     color: var(--accent);
 }
 
@@ -800,11 +798,4 @@ footer {
 .blog-search-box input::placeholder {
     color: var(--text-muted);
     opacity: 0.65;
-}
-
-.blog-search-box button {
-    background: transparent;
-    font-family: inherit;
-    cursor: pointer;
-    margin-left: 8px;
 }
