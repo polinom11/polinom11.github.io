@@ -43,9 +43,16 @@ permalink: /blog.html
 <body>
 
     <header>
-        <div class="sys-info">[ Просто качественный ремонт ]</div>
+        <div class="header-top-row">
+            <div class="sys-info">[ Просто качественный ремонт ]</div>
+            <div class="header-phone-wrap">
+                <a href="tel:+78172585808" class="header-phone-link" id="headerPhoneLink">(8172) 58-58-08</a>
+                <button type="button" class="header-phone-btn" id="phoneToggleBtn" onclick="toggleHeaderPhone()" aria-label="Показать телефон" title="Телефон">✆</button>
+            </div>
+        </div>
         <div class="brand-title"><a href="/">Сервисный центр "Гагаринский"</a></div>
     </header>
+
 
     <div class="nav-container">
         <nav class="far-nav">
