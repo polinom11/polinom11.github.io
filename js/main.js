@@ -13,7 +13,7 @@
         filterPostsByHash();
     });
 
-    // Синхронизация и переключение темы
+    // Тема оформления
     window.syncThemeUI = function() {
         const isLight = document.documentElement.getAttribute('data-theme') === 'light-red';
         const btn = document.getElementById('themeToggle');
@@ -26,7 +26,6 @@
     window.toggleTheme = function() {
         const isLight = document.documentElement.getAttribute('data-theme') === 'light-red';
         const newTheme = isLight ? 'dark' : 'light-red';
-        
         if (newTheme === 'dark') {
             document.documentElement.removeAttribute('data-theme');
         } else {
@@ -36,42 +35,47 @@
         syncThemeUI();
     };
 
-    // Расчет статуса работы
+    // Телефон в шапке
+    window.toggleHeaderPhone = function() {
+        const link = document.getElementById('headerPhoneLink');
+        const btn = document.getElementById('phoneToggleBtn');
+        if (!link) return;
+        const isVisible = link.classList.toggle('visible');
+        if (btn) btn.classList.toggle('active', isVisible);
+    };
+
+    // Статус работы
     function checkWorkingHours() {
         const now = new Date();
-        const day = now.getDay(); 
-        const currentMinutes = now.getHours() * 60 + now.getMinutes();
-        
+        const day = now.getDay();
+        const min = now.getHours() * 60 + now.getMinutes();
         const holidays = ["01-01","01-02","01-03","01-04","01-05","01-06","01-07","01-08","02-23","03-08","05-01","05-09","06-12","11-04"];
         const today = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 
         const isOpen = !holidays.includes(today) && (
-            (day >= 1 && day <= 5 && currentMinutes >= 600 && currentMinutes < 1080) ||
-            (day === 6 && currentMinutes >= 600 && currentMinutes < 840)
+            (day >= 1 && day <= 5 && min >= 600 && min < 1080) ||
+            (day === 6 && min >= 600 && min < 840)
         );
 
         const el = document.getElementById('statusIndicator');
         if (el) {
-            const statusText = isOpen ? 'ONLINE' : 'OFFLINE';
-            el.textContent = statusText;
-            el.setAttribute('data-status', statusText);
+            const status = isOpen ? 'ONLINE' : 'OFFLINE';
+            el.textContent = status;
+            el.setAttribute('data-status', status);
         }
     }
 
-    // Ленивая загрузка индекса search.json (только при открытии поиска)
+    // Ленивая загрузка индекса search.json
     function loadSearchIndex() {
         if (searchIndex !== null || isSearchLoading) return;
         isSearchLoading = true;
-
         fetch('/search.json')
             .then(res => res.ok ? res.json() : [])
             .then(data => {
                 searchIndex = data;
                 isSearchLoading = false;
-                const searchInput = document.getElementById('blogSearchInput');
-                if (searchInput && searchInput.value.trim()) {
-                    applyBlogFilters();
-                }
+                const input = document.getElementById('blogSearchInput');
+                if (input && input.value.trim()) applyBlogFilters();
             })
             .catch(() => {
                 searchIndex = [];
@@ -79,12 +83,11 @@
             });
     }
 
-    // Инициализация поиска по нажатию Enter
+    // Поиск по нажатию Enter
     function initBlogSearch() {
-        const searchInput = document.getElementById('blogSearchInput');
-        if (!searchInput) return;
-
-        searchInput.addEventListener('keydown', (e) => {
+        const input = document.getElementById('blogSearchInput');
+        if (!input) return;
+        input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 if (window.location.hash) {
@@ -96,39 +99,37 @@
     }
 
     window.toggleBlogSearch = function() {
-        const searchBox = document.getElementById('blogSearchBox');
-        const searchInput = document.getElementById('blogSearchInput');
-        const toggleBtn = document.getElementById('searchToggleBtn');
-        if (!searchBox) return;
+        const box = document.getElementById('blogSearchBox');
+        const input = document.getElementById('blogSearchInput');
+        const btn = document.getElementById('searchToggleBtn');
+        if (!box) return;
 
-        const isHidden = searchBox.style.display === 'none' || !searchBox.style.display;
-        if (isHidden) {
+        if (box.style.display === 'none' || !box.style.display) {
             loadSearchIndex();
-            searchBox.style.display = 'flex';
-            if (toggleBtn) toggleBtn.classList.add('active');
-            if (searchInput) searchInput.focus();
+            box.style.display = 'flex';
+            if (btn) btn.classList.add('active');
+            if (input) input.focus();
         } else {
             closeBlogSearch();
         }
     };
 
     window.closeBlogSearch = function() {
-        const searchBox = document.getElementById('blogSearchBox');
-        const searchInput = document.getElementById('blogSearchInput');
-        const toggleBtn = document.getElementById('searchToggleBtn');
-        if (searchInput) searchInput.value = '';
-        if (searchBox) searchBox.style.display = 'none';
-        if (toggleBtn) toggleBtn.classList.remove('active');
+        const box = document.getElementById('blogSearchBox');
+        const input = document.getElementById('blogSearchInput');
+        const btn = document.getElementById('searchToggleBtn');
+        if (input) input.value = '';
+        if (box) box.style.display = 'none';
+        if (btn) btn.classList.remove('active');
         applyBlogFilters();
     };
-    // Общая функция фильтрации (и по #тегу, и по текстовому поиску)
+    // Фильтрация по #тегу и текстовому поиску
     window.applyBlogFilters = function() {
         const postsList = document.getElementById('postsList');
         if (!postsList) return;
 
-        const searchInput = document.getElementById('blogSearchInput');
-        const rawQuery = searchInput ? searchInput.value.trim() : '';
-        const query = rawQuery.toLowerCase();
+        const input = document.getElementById('blogSearchInput');
+        const query = input ? input.value.trim().toLowerCase() : '';
 
         const rawHash = window.location.hash.slice(1);
         let decodedTag = '';
@@ -170,12 +171,10 @@
             const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
             matchedUrls = new Set();
             searchIndex.forEach(item => {
-                const titleMatch = (item.title || '').toLowerCase().includes(cleanQuery);
-                const contentMatch = (item.content || '').toLowerCase().includes(cleanQuery);
-                const tagsMatch = Array.isArray(item.tags) && item.tags.some(t => t.toLowerCase().includes(cleanQuery));
-                if (titleMatch || contentMatch || tagsMatch) {
-                    matchedUrls.add(item.url);
-                }
+                const inTitle = (item.title || '').toLowerCase().includes(cleanQuery);
+                const inContent = (item.content || '').toLowerCase().includes(cleanQuery);
+                const inTags = Array.isArray(item.tags) && item.tags.some(t => t.toLowerCase().includes(cleanQuery));
+                if (inTitle || inContent || inTags) matchedUrls.add(item.url);
             });
         }
 
@@ -186,19 +185,15 @@
             row.style.borderBottom = '';
             const rowUrl = row.getAttribute('data-url') || '';
             const rowTags = row.getAttribute('data-tags') || '';
-            const rowText = row.textContent.toLowerCase();
+            const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
 
             let isMatch = true;
-
             if (activeTag) {
                 isMatch = rowTags.includes('|' + activeTag + '|');
             } else if (query) {
-                if (matchedUrls !== null) {
-                    isMatch = matchedUrls.has(rowUrl);
-                } else {
-                    const cleanQuery = query.startsWith('#') ? query.slice(1) : query;
-                    isMatch = rowText.includes(cleanQuery) || rowTags.includes(cleanQuery);
-                }
+                isMatch = matchedUrls !== null
+                    ? matchedUrls.has(rowUrl)
+                    : row.textContent.toLowerCase().includes(cleanQuery) || rowTags.includes(cleanQuery);
             }
 
             if (isMatch) {
@@ -210,23 +205,18 @@
             }
         });
 
-        if (lastVisibleRow) {
-            lastVisibleRow.style.borderBottom = 'none';
-        }
-
-        if (noPostsEl) {
-            noPostsEl.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
+        if (lastVisibleRow) lastVisibleRow.style.borderBottom = 'none';
+        if (noPostsEl) noPostsEl.style.display = visibleCount === 0 ? 'block' : 'none';
     };
 
     window.filterPostsByHash = function() {
-        const searchBox = document.getElementById('blogSearchBox');
-        const searchInput = document.getElementById('blogSearchInput');
-        const toggleBtn = document.getElementById('searchToggleBtn');
+        const box = document.getElementById('blogSearchBox');
+        const input = document.getElementById('blogSearchInput');
+        const btn = document.getElementById('searchToggleBtn');
         if (window.location.hash) {
-            if (searchInput) searchInput.value = '';
-            if (searchBox) searchBox.style.display = 'none';
-            if (toggleBtn) toggleBtn.classList.remove('active');
+            if (input) input.value = '';
+            if (box) box.style.display = 'none';
+            if (btn) btn.classList.remove('active');
         }
         applyBlogFilters();
     };
@@ -239,17 +229,15 @@
 
     window.addEventListener('hashchange', filterPostsByHash);
 
-    // Управление модальным окном просмотрщика фото
+    // Модальное окно фото
     window.openModal = function(imgSrc) {
         lastFocusedElement = document.activeElement;
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImage');
-
         if (modal && modalImg) {
             modalImg.src = imgSrc;
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
-
             const closeBtn = modal.querySelector('.modal-close');
             if (closeBtn) closeBtn.focus();
         }
@@ -260,21 +248,17 @@
         if (modal && modal.classList.contains('active')) {
             modal.classList.remove('active');
             document.body.style.overflow = '';
-
             if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
                 lastFocusedElement.focus();
             }
         }
     };
 
-    // Закрытие по Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeModal();
-            const searchBox = document.getElementById('blogSearchBox');
-            if (searchBox && searchBox.style.display !== 'none') {
-                closeBlogSearch();
-            }
+            const box = document.getElementById('blogSearchBox');
+            if (box && box.style.display !== 'none') closeBlogSearch();
         }
     });
 })();
