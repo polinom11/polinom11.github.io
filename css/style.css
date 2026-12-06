@@ -740,26 +740,20 @@ footer {
     }
 }
 
-/* Строка поиска в блоге */
+/* Компактная строка поиска в блоге */
 .blog-search-box {
     display: flex;
     align-items: center;
-    background-color: var(--bg-nav);
-    border: 1px dashed var(--dot-color);
-    padding: 8px 12px;
-    margin-bottom: 20px;
-    font-size: 0.85rem;
+    background: transparent;
+    border-bottom: 1px dashed var(--dot-color);
+    padding: 4px 0 6px 0;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
     transition: border-color 0.15s ease;
 }
 
 .blog-search-box:focus-within {
-    border: 1px solid var(--border-active);
-}
-
-.blog-search-box .search-prefix {
-    color: var(--text-muted);
-    white-space: nowrap;
-    user-select: none;
+    border-bottom: 1px solid var(--border-active);
 }
 
 .blog-search-box input {
@@ -768,15 +762,14 @@ footer {
     background: transparent;
     color: var(--text);
     font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 0 4px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0;
 }
 
 .blog-search-box input::placeholder {
     color: var(--text-muted);
-    font-weight: 400;
-    opacity: 0.7;
+    opacity: 0.65;
 }
 
 .blog-search-box button {
@@ -785,3 +778,4 @@ footer {
     cursor: pointer;
     margin-left: 8px;
 }
+
