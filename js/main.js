@@ -35,15 +35,6 @@
         syncThemeUI();
     };
 
-    // Телефон в шапке
-    window.toggleHeaderPhone = function() {
-        const link = document.getElementById('headerPhoneLink');
-        const btn = document.getElementById('phoneToggleBtn');
-        if (!link) return;
-        const isVisible = link.classList.toggle('visible');
-        if (btn) btn.classList.toggle('active', isVisible);
-    };
-
     // Статус работы
     function checkWorkingHours() {
         const now = new Date();
