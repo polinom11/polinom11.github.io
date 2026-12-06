@@ -65,12 +65,10 @@ permalink: /blog.html
             <span class="prompt">$</span>ls -lh /blog/posts/
         </p>
 
-        <!-- Терминальная строка поиска по статьям и тегам -->
+        <!-- Компактная строка поиска -->
         <div class="blog-search-box">
-            <span class="prompt">$</span>
-            <label for="blogSearchInput" class="search-prefix">grep -i "</label>
-            <input type="text" id="blogSearchInput" placeholder="поиск по тексту и #тегам..." autocomplete="off" spellcheck="false">
-            <span class="search-prefix">" /blog/</span>
+            <span class="prompt">/</span>
+            <input type="text" id="blogSearchInput" placeholder="поиск по статьям и #тегам..." autocomplete="off" spellcheck="false" aria-label="Поиск по статьям и тегам">
             <button type="button" id="clearSearchBtn" class="back-link" style="display: none;" onclick="clearBlogSearch()">[X]</button>
         </div>
 
