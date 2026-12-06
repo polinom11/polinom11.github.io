@@ -2,101 +2,73 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="ru" data-theme="light-red">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     {% seo %}
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111581561', 'ym');
-
-        ym(111581561, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/111581561" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
-
-    <link rel="stylesheet" href="/css/style.css">
-
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
     <script>
-    (function() {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'light-red' || (!savedTheme && true)) {
+        if (localStorage.getItem('theme') === 'light-red') {
             document.documentElement.setAttribute('data-theme', 'light-red');
-        } else {
-            document.documentElement.removeAttribute('data-theme');
         }
-    })();
     </script>
-    <script src="/js/main.js" defer></script>
 </head>
 <body>
+    <!-- Yandex.Metrika counter -->
+    <img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" />
 
     <header>
         <div class="sys-info">[ Просто качественный ремонт ]</div>
-        <div class="brand-title"><a href="/">Сервисный центр "Гагаринский"</a></div>
+        <div class="brand-title"><a href="{{ '/' | relative_url }}">Сервисный центр "Гагаринский"</a></div>
     </header>
 
     <div class="nav-container">
         <nav class="far-nav">
-            <a href="/">Главная</a>
-            <a href="/services.html">Услуги</a>
-            <a href="/prices.html">Стоимость</a>
-            <a href="/blog.html" class="active">Блог</a>
+            <a href="{{ '/' | relative_url }}">Главная</a>
+            <a href="{{ '/services.html' | relative_url }}">Услуги</a>
+            <a href="{{ '/prices.html' | relative_url }}">Стоимость</a>
+            <a href="{{ '/blog.html' | relative_url }}" class="active">Блог</a>
         </nav>
-        <button class="theme-toggle-raw" onclick="toggleTheme()" id="themeToggle" title="Переключить тему">☾</button>
+        <button id="themeToggle" class="theme-toggle-raw" onclick="toggleTheme()" aria-label="Переключить тему">☾</button>
     </div>
 
     <main class="post-section">
-        <p class="term-command">
+        <div class="term-command">
             <span class="prompt">$</span>./view_post.sh --file="{{ page.path | split: '/' | last }}"
-        </p>
+        </div>
 
-        <article>
-            <h1 class="post-header-title">{{ page.title }}</h1>
-            
-            <div class="post-meta-inline">
-                <span class="meta-item term-time">{{ page.date | date: "%d.%m.%Y" }} | </span>
-                {% if page.tags and page.tags.size > 0 %}
-                    <span class="meta-item term-tags">
-                        
-                        {% for tag in page.tags %}
-                            <a href="/tag/{{ tag | slugify }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
-                        {% endfor %}
-                        
-                    </span>
-                {% elsif page.category %}
-                    <span class="meta-item term-tags">
-                        [<a href="/category/{{ page.category | slugify }}">{{ page.category }}</a>]
-                    </span>
-                {% endif %}
-            </div>
+        <h1 class="post-header-title">{{ page.title }}</h1>
 
-            <div class="post-content">
-                {{ content }}
-            </div>
+        <div class="post-meta-inline">
+            <span class="term-time">{{ page.date | date: "%d.%m.%Y" }}</span>
+            {% if page.tags and page.tags.size > 0 %}
+                <span class="term-tags">| 
+                {% for tag in page.tags %}
+                    <a href="{{ '/blog.html' | relative_url }}#{{ tag | url_encode }}">#{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                {% endfor %}
+                </span>
+            {% elsif page.category %}
+                <span class="term-tags">| [{{ page.category }}]</span>
+            {% endif %}
+        </div>
+
+        <article class="post-content">
+            {{ content }}
         </article>
+
+        <div class="hr-dashed"></div>
+        <a href="{{ '/blog.html' | relative_url }}" class="back-link">&lt;- Вернуться в блог</a>
     </main>
 
     <div class="hr-dashed"></div>
 
-    <footer id="contacts">
+    <footer>
         <div class="footer-status">
-             <span class="prompt">$</span>status: <span id="statusIndicator"></span> | <span id="year">2026</span> &copy; Сервисный центр "Гагаринский"
+            <span class="prompt">$</span> status: <span id="statusIndicator">ONLINE</span> | <span id="year">2026</span> © Сервисный центр "Гагаринский"
         </div>
     </footer>
 
+    <script src="{{ '/script.js' | relative_url }}"></script>
 </body>
 </html>
