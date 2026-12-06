@@ -8,7 +8,11 @@ permalink: /blog.html
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Блог — Сервисный центр "Гагаринский"</title>
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+    <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
     <script>
         if (localStorage.getItem('theme') === 'light-red') {
             document.documentElement.setAttribute('data-theme', 'light-red');
@@ -92,6 +96,6 @@ permalink: /blog.html
         </div>
     </footer>
 
-    <script src="{{ '/script.js' | relative_url }}"></script>
+    <script src="{{ '/js/main.js' | relative_url }}"></script>
 </body>
 </html>
