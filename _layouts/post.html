@@ -2,45 +2,65 @@
 layout: null
 ---
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light-red">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% seo %}
-    <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="icon" type="image/svg+xml" href="https://gagarin35.ru">
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
-    <script>
-        if (localStorage.getItem('theme') === 'light-red') {
-            document.documentElement.setAttribute('data-theme', 'light-red');
-        }
+    
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://yandex.ru', 'ym');
+
+        ym(111581561, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
+    <noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light-red' || (!savedTheme && true)) {
+                document.documentElement.setAttribute('data-theme', 'light-red');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        })();
+    </script>
+    <script src="{{ '/js/main.js' | relative_url }}" defer></script>
 </head>
 <body>
-    <!-- Yandex.Metrika counter -->
-    <img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" />
 
     <header>
         <div class="sys-info">[ Просто качественный ремонт ]</div>
-        <div class="brand-title"><a href="{{ '/' | relative_url }}">Сервисный центр "Гагаринский"</a></div>
+        <div class="brand-title"><a href="/">Сервисный центр "Гагаринский"</a></div>
     </header>
 
     <div class="nav-container">
         <nav class="far-nav">
-            <a href="{{ '/' | relative_url }}">Главная</a>
-            <a href="{{ '/services.html' | relative_url }}">Услуги</a>
-            <a href="{{ '/prices.html' | relative_url }}">Стоимость</a>
-            <a href="{{ '/blog.html' | relative_url }}" class="active">Блог</a>
+            <a href="/">Главная</a>
+            <a href="/services.html">Услуги</a>
+            <a href="/prices.html">Стоимость</a>
+            <a href="/blog.html" class="active">Блог</a>
         </nav>
-        <button id="themeToggle" class="theme-toggle-raw" onclick="toggleTheme()" aria-label="Переключить тему">☾</button>
+        <button class="theme-toggle-raw" onclick="toggleTheme()" id="themeToggle" title="Переключить тему">☾</button>
     </div>
 
     <main class="post-section">
-        <div class="term-command">
+        <p class="term-command">
             <span class="prompt">$</span>./view_post.sh --file="{{ page.path | split: '/' | last }}"
-        </div>
+        </p>
 
         <h1 class="post-header-title">{{ page.title }}</h1>
 
@@ -67,12 +87,11 @@ layout: null
 
     <div class="hr-dashed"></div>
 
-    <footer>
+    <footer id="contacts">
         <div class="footer-status">
-            <span class="prompt">$</span> status: <span id="statusIndicator">ONLINE</span> | <span id="year">2026</span> © Сервисный центр "Гагаринский"
+             <span class="prompt">$</span>status: <span id="statusIndicator"></span> | <span id="year">2026</span> &copy; Сервисный центр "Гагаринский"
         </div>
     </footer>
 
-    <script src="{{ '/js/main.js' | relative_url }}"></script>
 </body>
 </html>
