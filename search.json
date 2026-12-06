@@ -4,11 +4,9 @@ layout: null
 [
   {% for post in site.posts %}
     {
-      "title": {{ post.title | jsonify }},
       "url": {{ post.url | relative_url | jsonify }},
-      "date": {{ post.date | date: "%d.%m.%Y" | jsonify }},
+      "title": {{ post.title | jsonify }},
       "tags": {{ post.tags | jsonify }},
-      "desc": {{ post.description | default: post.excerpt | strip_html | truncate: 140 | jsonify }},
       "content": {{ post.content | strip_html | normalize_whitespace | jsonify }}
     }{% unless forloop.last %},{% endunless %}
   {% endfor %}
