@@ -15,10 +15,10 @@ tags:
     <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg" alt="Восстановленный крепеж духовки">
   </button>
   <button type="button" class="photo-container" onclick="openModal('/images/posts/2026-12-07-slomalos-kreplenie-duhovki-3.jpg')" title="Увеличить фото">
-    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg" alt="Восстановленный крепеж духовки">
+    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-3.jpg" alt="Восстановленный крепеж духовки">
   </button>
   <button type="button" class="photo-container" onclick="openModal('/images/posts/2026-12-07-slomalos-kreplenie-duhovki-4.jpg')" title="Увеличить фото">
-    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg" alt="Восстановленный крепеж духовки">
+    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-4.jpg" alt="Восстановленный крепеж духовки">
   </button>
 </div>
 
