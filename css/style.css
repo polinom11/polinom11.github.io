@@ -421,3 +421,22 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
     .post-content table { font-size: 0.8rem; }
     .post-content th, .post-content td { padding: 6px 8px; }
 }
+
+/* Галерея миниатюр в статье */
+.post-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 0 0 20px 0;
+}
+
+.post-gallery button.photo-container {
+    margin-top: 0;
+    height: 180px;
+}
+
+@media (max-width: 600px) {
+    .post-gallery {
+        grid-template-columns: 1fr;
+    }
+}
