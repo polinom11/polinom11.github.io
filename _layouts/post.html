@@ -92,6 +92,14 @@ layout: null
              <span class="prompt">$</span>status: <span id="statusIndicator"></span> | <span id="year">2026</span> &copy; Сервисный центр "Гагаринский"
         </div>
     </footer>
+    
+    <!-- Модальное окно для просмотра фото -->
+    <div id="imageModal" class="modal-overlay" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">[X] ЗАКРЫТЬ</button>
+            <img id="modalImage" src="" alt="Увеличенное фото">
+        </div>
+    </div>
 
 </body>
 </html>
