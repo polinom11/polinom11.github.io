@@ -7,6 +7,21 @@ tags:
 - ремонт
 ---
 
+<div class="post-gallery">
+  <button type="button" class="photo-container" onclick="openModal('/images/posts/2026-12-07-slomalos-kreplenie-duhovki-1.jpg')" title="Увеличить фото">
+    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-1.jpg" alt="Вырванное крепление экрана духовки">
+  </button>
+  <button type="button" class="photo-container" onclick="openModal('/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg')" title="Увеличить фото">
+    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg" alt="Восстановленный крепеж духовки">
+  </button>
+  <button type="button" class="photo-container" onclick="openModal('/images/posts/2026-12-07-slomalos-kreplenie-duhovki-3.jpg')" title="Увеличить фото">
+    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg" alt="Восстановленный крепеж духовки">
+  </button>
+  <button type="button" class="photo-container" onclick="openModal('/images/posts/2026-12-07-slomalos-kreplenie-duhovki-4.jpg')" title="Увеличить фото">
+    <img src="/images/posts/2026-12-07-slomalos-kreplenie-duhovki-2.jpg" alt="Восстановленный крепеж духовки">
+  </button>
+</div>
+
 В наш сервисный центр поступил духовой шкаф с вырванным креплением защитного экрана аэрогриля и жалобой на посторонний шум при работе.
 
 Владелец попытался самостоятельно разобрать камеру, чтобы найти источник гула. Из-за высоких температур саморезы со временем намертво прикипели к металлу корпуса. При попытке их открутить крепеж вырвало «с мясом» — на месте штатных посадочных гнезд остались рваные отверстия диаметром 8–10 мм.
