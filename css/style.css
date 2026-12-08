@@ -438,16 +438,20 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
 /* Одиночное фото без обрезки */
 .post-gallery:has(> :only-child) {
     grid-template-columns: 1fr;
+    justify-items: center; /* Центрирует кнопку по горизонтали */
 }
 
 .post-gallery:has(> :only-child) button.photo-container {
+    width: fit-content; /* Кнопка сжимается точно под размер картинки */
     height: auto;
     background: transparent;
 }
 
 .post-gallery:has(> :only-child) img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
     max-height: 400px;
-    object-fit: contain;
 }
 
 @media (max-width: 600px) {
