@@ -435,9 +435,8 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
     height: var(--h, 180px);
 }
 
-/* Режим, чтобы фото не обрезалось по краям, а вписывалось целиком */
-.post-gallery.contain button.photo-container img {
-    object-fit: contain;
+.post-gallery button.photo-container img {
+    object-fit: var(--fit, cover);
 }
 
 @media (max-width: 600px) {
@@ -445,4 +444,3 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
         grid-template-columns: 1fr;
     }
 }
-
