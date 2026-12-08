@@ -425,18 +425,14 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
 /* Галерея миниатюр в статье */
 .post-gallery {
     display: grid;
-    grid-template-columns: repeat(var(--cols, 2), 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin: 0 0 20px 0;
 }
 
 .post-gallery button.photo-container {
     margin-top: 0;
-    height: var(--h, 180px);
-}
-
-.post-gallery button.photo-container img {
-    object-fit: var(--fit, cover);
+    height: 180px;
 }
 
 @media (max-width: 600px) {
