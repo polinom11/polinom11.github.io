@@ -427,12 +427,27 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    margin: 0 0 20px 0;
+    margin-bottom: 20px;
 }
 
 .post-gallery button.photo-container {
     margin-top: 0;
     height: 180px;
+}
+
+/* Одиночное фото без обрезки */
+.post-gallery:has(> :only-child) {
+    grid-template-columns: 1fr;
+}
+
+.post-gallery:has(> :only-child) button.photo-container {
+    height: auto;
+    background: transparent;
+}
+
+.post-gallery:has(> :only-child) img {
+    max-height: 400px;
+    object-fit: contain;
 }
 
 @media (max-width: 600px) {
