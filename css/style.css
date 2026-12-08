@@ -425,14 +425,19 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
 /* Галерея миниатюр в статье */
 .post-gallery {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(var(--cols, 2), 1fr);
     gap: 12px;
     margin: 0 0 20px 0;
 }
 
 .post-gallery button.photo-container {
     margin-top: 0;
-    height: 180px;
+    height: var(--h, 180px);
+}
+
+/* Режим, чтобы фото не обрезалось по краям, а вписывалось целиком */
+.post-gallery.contain button.photo-container img {
+    object-fit: contain;
 }
 
 @media (max-width: 600px) {
@@ -440,3 +445,4 @@ footer { margin-top: 8px; font-size: 0.85rem; text-align: left; }
         grid-template-columns: 1fr;
     }
 }
+
