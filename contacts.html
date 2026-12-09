@@ -89,11 +89,12 @@
         });
 
         var myPlacemark = new ymaps.Placemark([59.220015, 39.854844], {
+            iconContent: 'СЦ «Гагаринский»',
             balloonContentHeader: 'Сервисный центр «Гагаринский»',
             balloonContentBody: 'г. Вологда, ул. Гагарина, д. 2А, корп. 1<br>Вход со стороны дороги',
-            hintContent: 'СЦ «Гагаринский»'
+            hintContent: 'Сервисный центр «Гагаринский»'
         }, {
-            preset: 'islands#redDotIcon'
+            preset: 'islands#redStretchyIcon'
         });
 
         myMap.geoObjects.add(myPlacemark);
